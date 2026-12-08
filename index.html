@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aXento.solutions — пітч-дек</title>
+<meta name="claude:search" content="Інтерактивна презентація-пітч-дек бізнес-плану консалтингової компанії aXento.solutions для захисту навчального проєкту з управління проєктами. Слайди перемикаються стрілками або свайпом, графіки будуються з анімацією, є калькулятор економії, повзунок ставки дисконтування і діаграма Ганта. Темний стиль зі скляними напівпрозорими панелями, як в iOS.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work pitch, calm and premium; IDEA an iPhone lock screen: frosted glass over soft light
+   PICTURE one large live chart or diagram per slide on a glass panel
+   COLOUR graphite ground, warm coral from the logo, slate blue, sand; low contrast
+   TYPE Inter Tight display + Inter text (SF on Apple devices)
+   LAYOUT 16:9 slide, title top-left, picture fills the rest; phones stack */
+:root{color-scheme:dark;--bg:#15161a;--ink:#ecedf2;--mut:rgba(236,237,242,.62);--dim:rgba(236,237,242,.38);--gl:rgba(255,255,255,.065);--gl2:rgba(255,255,255,.1);--ln:rgba(255,255,255,.12);--red:#f06a5f;--blue:#8ea7d8;--sand:#d8c3a2;--teal:#86bdb4;--r:22px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:#0c0c0e;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;font-weight:650;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bgfx{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+.bgfx i:nth-child(1){width:740px;height:740px;left:-190px;top:-260px;background:#6c3b3a}
+.bgfx i:nth-child(2){width:640px;height:640px;right:-160px;top:90px;background:#33456b}
+.bgfx i:nth-child(3){width:540px;height:540px;left:480px;bottom:-320px;background:#4b4436}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--k,1));overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border-radius:4px}
+
+.s{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transform:scale(.985);transition:opacity .6s ease,transform .6s ease,visibility 0s .6s}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .6s ease}
+.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--dim);pointer-events:none}.foot img{height:20px;opacity:.75}
+.w{height:100%;padding:60px 96px 76px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.lab{color:var(--red);font-weight:600;font-size:15px}
+h2{font-size:46px}
+.sub{color:var(--mut);font-size:18px;max-width:70ch;margin:0}
+.glass{background:var(--gl);border:1px solid var(--ln);border-radius:var(--r);backdrop-filter:blur(26px) saturate(150%);-webkit-backdrop-filter:blur(26px) saturate(150%);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.pad{padding:26px}
+.g{display:grid;gap:18px}
+.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.big{font-family:"Inter Tight",-apple-system,sans-serif;font-weight:650;font-size:50px;letter-spacing:-.03em;line-height:1}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.fig{position:relative;min-height:300px;flex:1}.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{fill:var(--mut);font-size:13px;font-family:Inter,-apple-system,sans-serif}
+.rv{opacity:0;transform:translateY(16px)}
+.s.on .rv{animation:up .75s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d,0)*110ms + 80ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;animation:gy .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes gy{from{transform:scaleY(0)}}
+.draw{stroke-dasharray:3000;stroke-dashoffset:3000;animation:dr 1.8s ease forwards .2s}
+@keyframes dr{to{stroke-dashoffset:0}}
+.pop{animation:po .6s both}@keyframes po{from{opacity:0;transform:scale(.6)}}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;min-height:40px;border-radius:999px;background:var(--gl);border:1px solid var(--ln);color:var(--ink);font:inherit;font-size:14px;cursor:pointer;transition:background .25s,border-color .25s}
+.chip:hover{background:var(--gl2)}.chip.act{background:rgba(240,106,95,.18);border-color:rgba(240,106,95,.5)}
+.chip.off{opacity:.4}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+button:focus-visible,input:focus-visible,.st:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tip{position:absolute;pointer-events:none;background:rgba(30,31,37,.85);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;font-size:13px;line-height:1.45;opacity:0;transition:opacity .2s;z-index:5;max-width:260px}
+.tip.v{opacity:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--red) var(--p,50%),rgba(255,255,255,.14) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#f4f4f6;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:rgba(255,255,255,.14)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:var(--red)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#f4f4f6}
+.seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid var(--ln)}
+.seg button{border:0;background:transparent;color:var(--mut);font:inherit;font-size:14px;padding:8px 16px;min-height:38px;border-radius:9px;cursor:pointer}
+.seg button.act{background:rgba(255,255,255,.16);color:var(--ink)}
+.bar{position:fixed;left:50%;bottom:14px;opacity:0;transition:opacity .4s;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;z-index:20;width:min(640px,calc(100% - 24px))}
+.bar.v{opacity:1}
+.bar img{height:18px;flex:none}
+.prog{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 8px}
+.prog i{display:block;height:100%;width:0;background:var(--red);border-radius:4px;transition:width .4s}
+.cnt{font-size:13px;color:var(--mut);margin-right:4px}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.ib:hover,.ib.act{background:rgba(255,255,255,.12)}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+</style>
+<main id="stage"><div class="bgfx"><i></i><i></i><i></i></div>
+
+<!-- 1 TITLE -->
+<style>
+.t1 .w{justify-content:center;gap:28px}
+.nodes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nodes b{position:absolute;width:7px;height:7px;border-radius:50%;background:rgba(236,237,242,.28);left:var(--x0);top:var(--y0);transition:left 2.4s cubic-bezier(.2,.7,.2,1),top 2.4s cubic-bezier(.2,.7,.2,1),background 2s}
+.s.on .nodes b,.t19 .nodes b{left:var(--x1);top:var(--y1)}
+.nodes b.rd{background:rgba(240,106,95,.7)}
+.logo-l{width:min(520px,82%);height:auto;display:block}
+.t1 h1{font-size:44px;max-width:22ch;font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;font-size:15px}
+.meta div{padding:16px 18px}
+.meta b{display:block;font-weight:600;margin-bottom:4px}
+</style>
+<section class="s t1"><div class="nodes" id="n1"></div><div class="w">
+  <div class="mut sm rv">Львівський національний університет імені Івана Франка · Економічний факультет · Кафедра менеджменту</div>
+  <img class="logo-l rv" style="--d:1" src="data:image/png;base64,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" alt="aXento.solutions">
+  <div class="rv" style="--d:2"><div class="lab" style="margin-bottom:10px">ІНДЗ з дисципліни «Управління проєктами»</div>
+  <h1>Операційний консалтинг та цифрова платформа для молодих бізнесів</h1>
+  <p class="sub" style="margin-top:12px">Операційний партнер для стартапів, яким ще рано наймати COO</p></div>
+  <div class="meta rv" style="--d:3">
+    <div class="glass"><b>Виконали: студенти групи ЕКММ-11с</b><span class="mut">Марич Анастасія, Мурга Павло, Папірянська Софія, Первак Марія, Радик Михайло</span></div>
+    <div class="glass"><b>Перевірила</b><span class="mut">к.е.н., доцент кафедри менеджменту Грищук А. М.</span><br><span class="mut">Львів – 2026</span></div>
+  </div>
+</div></section>
+
+<!-- 2 PASSPORT -->
+<style>
+.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tile{padding:30px 30px;min-height:190px}
+.tile .k{font-size:15px;color:var(--mut);margin-bottom:6px}
+.tile .v{font-size:25px;font-weight:600;line-height:1.3}
+.life{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:8px}
+.ph{padding:22px 22px;border-radius:16px;position:relative;cursor:default;transition:background .3s}
+.ph:hover{background:rgba(255,255,255,.07)}
+.ph b{display:block;font-size:18px}.ph span{font-size:15px;color:var(--mut)}
+.ph.here{background:rgba(240,106,95,.16)}
+.ph.here::after{content:"Ми тут";position:absolute;top:10px;right:12px;font-size:12px;color:var(--red)}
+.ph p{margin:8px 0 0;font-size:13px;color:var(--mut);max-height:0;overflow:hidden;transition:max-height .4s}
+.ph:hover p,.ph:focus p{max-height:120px}
+
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Паспорт проєкту</div><h2>Проєкт в одному слайді</h2></div>
+  <div class="g tiles">
+    <div class="glass tile rv" style="--d:1"><div class="k">Мета</div><div class="v">Клієнтська база в Україні та Східній Європі, SaaS-платформа, беззбитковість у 2028 р.</div></div>
+    <div class="glass tile rv" style="--d:2"><div class="k">Горизонт</div><div class="v">Інвестиційна фаза IV кв. 2026 + 5 років: 2027–2031</div></div>
+    <div class="glass tile rv" style="--d:3"><div class="k">Бюджет</div><div class="v"><span class="num">1 260 тис. грн</span> · ≈ 30 тис. дол.</div></div>
+    <div class="glass tile rv" style="--d:4"><div class="k">Джерела</div><div class="v">Власні кошти <span class="num">460</span> + грант <span class="num">800 тис. грн</span></div></div>
+    <div class="glass tile rv" style="--d:5"><div class="k">Форма</div><div class="v">ТОВ, 5 засновників по 20 %, Львів</div></div>
+    <div class="glass tile rv" style="--d:6"><div class="k">Критерії успіху</div><div class="v">NPV &gt; 0 · IRR &gt; 25 % · беззбитковість у 2028 р.</div></div>
+  </div>
+  <div class="glass life rv" style="--d:7">
+    <div class="ph" tabindex="0"><b>Ініціація</b><span>2025 – вер. 2026</span><p>Команда, 20 інтерв'ю, 3 пілоти, 2 платні аудити, реєстрація ТОВ</p></div>
+    <div class="ph here" tabindex="0"><b>Планування</b><span>IV кв. 2026</span><p>Бізнес-план, грант, обладнання, договори і шаблони</p></div>
+    <div class="ph" tabindex="0"><b>Реалізація</b><span>2027</span><p>MVP платформи, тестування з клієнтами, системні продажі, тест Польщі</p></div>
+    <div class="ph" tabindex="0"><b>Масштабування</b><span>2028–2031</span><p>Повна версія платформи, найм команди, дохід до 9,8 млн грн</p></div>
+  </div>
+</div></section>
+
+<!-- 3 PROBLEM -->
+<style>
+.pain{padding:22px;transition:transform .35s,background .35s;cursor:default}
+.pain:hover,.pain:focus{transform:translateY(-4px);background:var(--gl2)}
+.pain .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(240,106,95,.16);margin-bottom:14px}
+.pain .ic svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round}
+.pain h3{font-size:20px;margin-bottom:6px}
+.pain p{margin:0;color:var(--mut);font-size:15px}
+.pain .ex{margin-top:10px;font-size:14px;color:var(--sand);max-height:0;overflow:hidden;transition:max-height .45s}
+.pain:hover .ex,.pain:focus .ex{max-height:120px}
+.s.on .pain.rv{animation:up .75s both,shake .5s 1;animation-delay:calc(var(--d)*140ms + 80ms),calc(var(--d)*140ms + 700ms)}
+@keyframes shake{25%{transform:rotate(-1deg)}75%{transform:rotate(1deg)}}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px 26px}
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Проблема</div><h2>Стартап росте – процеси розвалюються</h2><p class="sub" style="margin-top:10px">Команди 10–30 осіб · стадії pre-seed і seed · обмежені ресурси в умовах війни</p></div>
+  <div class="g c3">
+    <div class="glass pain rv" tabindex="0" style="--d:1"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3"/></svg></div><h3>Розмиті ролі</h3><p>Ніхто точно не знає, хто за що відповідає.</p><div class="ex">Приклад з аудитів: задачі губляться між Slack і Notion, ніхто не відповідає за найм.</div></div>
+    <div class="glass pain rv" tabindex="0" style="--d:2"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h4"/></svg></div><h3>Немає регламентів</h3><p>Кожен процес щоразу вигадують заново.</p><div class="ex">Онбординг нового працівника триває тижнями і залежить від того, хто вільний.</div></div>
+    <div class="glass pain rv" tabindex="0" style="--d:3"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3c2 4 6 5 6 10a6 6 0 01-12 0c0-3 2-4 2-6 2 1 3 2 4-4z"/></svg></div><h3>Засновник гасить пожежі</h3><p>Замість стратегії – операційна рутина.</p><div class="ex">Засновник сам розподіляє задачі, рахує завантаженість і веде всі зустрічі.</div></div>
+  </div>
+  <div class="glass quote rv" style="--d:4"><div class="big num" style="color:var(--red)" data-count="20">20</div><div style="font-size:20px">інтерв'ю із засновниками стартапів підтвердили: операційний хаос – одна з головних перешкод до масштабування.</div></div>
+</div></section>
+
+<!-- 4 COO -->
+<style>
+.hb{display:grid;grid-template-columns:minmax(120px,.9fr) 2fr;gap:12px;align-items:center;margin:14px 0}
+.hb .tr{height:36px;border-radius:12px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.hb .fl{position:absolute;inset:0 auto 0 0;width:0;border-radius:12px;display:flex;align-items:center;justify-content:flex-end;padding-right:12px;font-weight:600;font-size:14px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.cmp{width:100%;border-collapse:collapse;font-size:15px}
+.cmp td{padding:9px 6px;border-top:1px solid var(--ln)}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:right}
+.cmp tr:first-child td{border-top:0;color:var(--mut);font-size:13px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:center}
+.sav{font-size:60px;color:var(--teal)}
+
+</style>
+<section class="s" data-k="coo"><div class="w">
+  <div class="rv"><div class="lab">Альтернатива для клієнта</div><h2>Штатний COO – дорого й довго</h2></div>
+  <div class="g c2">
+    <div class="glass pad rv" style="--d:1"><div class="mut sm">Середня зарплата, грн/міс, жовтень 2026</div>
+      <div class="hb"><span>COO, Київ</span><div class="tr"><div class="fl" data-w="100" style="background:rgba(240,106,95,.55)">80 000</div></div></div>
+      <div class="hb"><span>COO, Україна</span><div class="tr"><div class="fl" data-w="90.6" style="background:rgba(240,106,95,.4)">72 500</div></div></div>
+      <div class="hb"><span>Operations Manager</span><div class="tr"><div class="fl" data-w="53" style="background:rgba(142,167,216,.45)">42 500</div></div></div>
+      <div class="mut sm">Джерело: Work.ua, жовтень 2026</div></div>
+    <div class="glass pad rv" style="--d:2"><table class="cmp">
+      <tr><td></td><td>Найм COO</td><td>aXento</td></tr>
+      <tr><td>Щомісячно</td><td class="num">1 700–1 900 дол.</td><td class="num" style="color:var(--teal)">300–500 дол.</td></tr>
+      <tr><td>Разово</td><td>витрати на найм</td><td class="num">аудит 700–1 700 дол.</td></tr>
+      <tr><td>Старт</td><td class="num">1–2 місяці</td><td class="num" style="color:var(--teal)">1 тиждень</td></tr>
+      <tr><td>Формат</td><td>постійна зайнятість</td><td>проєкт або підписка</td></tr>
+      <tr><td>ROI</td><td>не завжди вимірюється</td><td>прозорий через аудит</td></tr></table></div>
+  </div>
+  <div class="glass pad calc rv" style="--d:3">
+    <div><label for="mo" class="mut">Скільки місяців потрібна операційна підтримка: <b id="mov" class="num" style="color:var(--ink)">6</b></label>
+      <input id="mo" type="range" min="1" max="12" value="6">
+      <div class="sm mut">Розрахунок за ставками 1 800 дол./міс (COO) і 400 дол./міс (менторинг aXento)</div></div>
+    <div><div class="mut sm">Економія клієнта</div><div class="big sav num" id="sav">8 400 дол.</div>
+      <div class="sm mut" id="sav2"></div></div>
+  </div>
+</div></section>
+
+<!-- 5 SOLUTION -->
+<style>
+.route{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding:26px 18px 18px}
+.route::before{content:"";position:absolute;left:40px;right:40px;top:58px;height:2px;background:rgba(255,255,255,.14)}
+.tok{position:absolute;top:53px;left:40px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 16px var(--red)}
+.s.on .tok{animation:mv 7s linear infinite}
+@keyframes mv{to{left:calc(100% - 52px)}}
+.st{position:relative;text-align:center;cursor:pointer;border:0;background:none;color:var(--ink);font:inherit;padding:0}
+.st .cir{width:66px;height:66px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:20px;background:rgba(40,42,50,.75);border:1px solid var(--ln);backdrop-filter:blur(10px);transition:.3s}
+.st.act .cir,.st:hover .cir{background:rgba(240,106,95,.25);border-color:rgba(240,106,95,.6)}
+.st b{display:block;font-size:14px;font-weight:600;line-height:1.3}.st span{font-size:13px;color:var(--mut)}
+.det{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;padding:20px 24px;min-height:120px}
+.svc{display:flex;flex-wrap:wrap;gap:8px}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Рішення</div><h2>Один партнер на весь шлях – від аудиту до платформи</h2></div>
+  <div class="glass route rv" style="--d:1" id="route"><div class="tok"></div></div>
+  <div class="glass det rv" style="--d:2"><div><div class="mut sm">Що робимо</div><div id="dWhat" style="font-size:17px;margin-top:4px"></div></div><div><div class="mut sm">Що отримує клієнт</div><div id="dGet" style="font-size:17px;margin-top:4px"></div></div></div>
+  <div class="svc rv" style="--d:3"><span class="chip">Аудит</span><span class="chip">Операційна стратегія</span><span class="chip">Менторинг</span><span class="chip">Цифрова платформа</span><span class="chip">Післяпроєктний супровід</span></div>
+</div></section>
+
+<!-- 6 PACKAGES -->
+<style>
+.pk{perspective:1200px;min-height:360px;cursor:pointer}
+.pk .in{position:relative;height:100%;min-height:360px;transition:transform .8s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.pk:hover .in,.pk.f .in{transform:rotateY(180deg)}
+.pk .fa{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:32px;display:flex;flex-direction:column;gap:14px;font-size:18px}
+.pk .bk{transform:rotateY(180deg)}
+.pk h3{font-size:30px}.pk .pr{font-size:48px;font-weight:650;letter-spacing:-.02em}
+.pk ul{margin:0;padding-left:20px;color:var(--mut);font-size:18px;line-height:1.7}
+.pk.hot .fa{border-color:rgba(240,106,95,.55)}
+.badge{align-self:flex-start;font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(240,106,95,.2);color:#ffb0a8}
+.sub2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px"><div><div class="lab">Продукт і ціни</div><h2>Прозорі пакети «Операційний Health Check»</h2></div>
+    <div class="seg" id="pkSeg"><button class="act" data-v="0">Разово</button><button data-v="1">Підписка</button></div></div>
+  <div class="g c3" id="pkOnce">
+    <div class="pk rv" style="--d:1" tabindex="0"><div class="in"><div class="fa glass"><h3>Start</h3><div class="pr num">700–900 дол.</div><div class="mut">1 тиждень · одна функція або департамент</div><div class="mut sm" style="margin-top:auto">Наведіть, щоб побачити склад</div></div><div class="fa glass bk"><h3>Що входить</h3><ul><li>Аудит однієї функції (HR, продажі тощо)</li><li>До 5 інтерв'ю</li><li>Карта процесів і рекомендації</li></ul></div></div></div>
+    <div class="pk hot rv" style="--d:2" tabindex="0"><div class="in"><div class="fa glass"><span class="badge">Найпопулярніший</span><h3>Core</h3><div class="pr num">1 100–1 300 дол.</div><div class="mut">2–3 тижні · повний аудит компанії до 30 осіб</div></div><div class="fa glass bk"><h3>Що входить</h3><ul><li>Усі ключові процеси компанії</li><li>Інтерв'ю з C-level, опитування команди</li><li>Звіт, вузькі місця, рекомендації</li></ul></div></div></div>
+    <div class="pk rv" style="--d:3" tabindex="0"><div class="in"><div class="fa glass"><h3>Plus</h3><div class="pr num">1 500–1 700 дол.</div><div class="mut">3–4 тижні · Core + впровадження</div></div><div class="fa glass bk"><h3>Що входить</h3><ul><li>Усе з пакета Core</li><li>Воркшоп із менеджментом</li><li>Фреймворк впровадження змін</li></ul></div></div></div>
+  </div>
+  <div class="sub2" id="pkSub" hidden>
+    <div class="glass pad"><div class="mut sm">Менторинг і консалтинг</div><div class="big num">300–1 500</div><div class="mut">дол./міс · регулярні сесії з керівництвом, контроль впровадження</div></div>
+    <div class="glass pad"><div class="mut sm">Цифрова платформа</div><div class="big num">50–200</div><div class="mut">дол./міс за SaaS або buyout 2 000–8 000 дол. разово</div></div>
+  </div>
+  <p class="sub rv" style="--d:4">Після аудиту більшість клієнтів переходить на менторинг або платформу – разовий проєкт стає повторюваним доходом.</p>
+</div></section>
+
+<!-- 7 PLATFORM -->
+<style>
+.pl{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;flex:1}
+.mock{padding:14px;display:flex;flex-direction:column;gap:12px}
+.mbar{display:flex;gap:6px}.mbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2)}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.w1{padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid transparent;transition:.3s}
+.w1.hl{border-color:rgba(240,106,95,.6);background:rgba(240,106,95,.1)}
+.w1 .k{font-size:12px;color:var(--mut)}.w1 .v{font-size:24px;font-weight:650}
+.ld{display:flex;align-items:flex-end;gap:8px;flex:1;min-height:110px}
+.ld i{flex:1;border-radius:8px 8px 3px 3px;background:var(--blue);transition:height 1s cubic-bezier(.2,.7,.2,1)}
+.ld i.hi{background:var(--red)}
+.mods{display:flex;flex-direction:column;gap:10px}
+.mods button{display:block;text-align:left;border-radius:18px;padding:14px 18px;font-size:16px;font-weight:600}
+.mods small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.road{display:flex;gap:10px;flex-wrap:wrap}
+
+</style>
+<section class="s" data-k="plat"><div class="w">
+  <div class="rv"><div class="lab">Платформа aXento</div><h2>Продукт, народжений з аудитів</h2></div>
+  <div class="pl">
+    <div class="glass mock rv" style="--d:1"><div class="mbar"><i></i><i></i><i></i></div>
+      <div class="wg"><div class="w1" data-m="0"><div class="k">Час виконання задач</div><div class="v num" id="m1">3,4 дн.</div></div><div class="w1" data-m="2"><div class="k">Онбординг завершено</div><div class="v num" id="m2">82 %</div></div><div class="w1" data-m="3"><div class="k">Рішень у журналі</div><div class="v num" id="m3">146</div></div></div>
+      <div class="w1" data-m="1" style="flex:1;display:flex;flex-direction:column"><div class="k">Завантаженість команди, %</div><div class="ld" id="ld"></div></div>
+      <div class="w1" data-m="0"><div class="k">Тренд операційних метрик</div><svg id="spark" viewBox="0 0 300 60" preserveAspectRatio="none" style="width:100%;height:60px"></svg></div>
+      <div class="mut sm">Ілюстративний макет інтерфейсу, дані умовні</div></div>
+    <div class="mods rv" style="--d:2" id="mods">
+      <button class="chip" data-m="0">Дашборд операційних метрик<small>Час задач, завантаженість, швидкість найму – з інструментів клієнта</small></button>
+      <button class="chip" data-m="1">Завантаженість команди<small>Розподіл задач і ризики вигорання</small></button>
+      <button class="chip" data-m="2">Онбординг<small>Чек-листи, база знань, план адаптації</small></button>
+      <button class="chip" data-m="3">Внутрішні комунікації<small>Регламенти зустрічей, шаблони звітів, журнал рішень</small></button>
+      <div class="road"><span class="chip act">MVP – II кв. 2027</span><span class="chip">Повна версія – I кв. 2028</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 MARKET -->
+<style>
+.mk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;flex:1}
+.circ{position:relative;aspect-ratio:1;max-height:520px;margin:0 auto;width:100%;max-width:520px}
+.circ div{position:absolute;left:50%;bottom:0;transform:translateX(-50%) scale(.3);border-radius:50%;opacity:0;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity 1s,background .3s;border:1px solid var(--ln);display:flex;justify-content:center;padding-top:6%;cursor:default}
+.s.on .circ div{transform:translateX(-50%) scale(1);opacity:1}
+.circ .a{width:100%;height:100%;background:rgba(142,167,216,.12)}
+.circ .b{width:62%;height:62%;background:rgba(216,195,162,.16);transition-delay:.25s}
+.circ .c{width:26%;height:26%;background:rgba(240,106,95,.5);transition-delay:.5s;padding-top:0;align-items:center}
+.circ span{font-weight:650;font-size:18px}
+.circ div:hover{background-color:rgba(255,255,255,.14)}
+.ml{display:flex;flex-direction:column;gap:12px}
+.ml .glass{padding:16px 20px;display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center}
+.ml b{font-size:20px}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Ринок</div><h2>Ціль – менше 5 % доступного ринку</h2></div>
+  <div class="mk">
+    <div class="circ rv" style="--d:1"><div class="a" title="Компанії 10–50 осіб у сфері ІТ, e-commerce та сервісів в Україні та Польщі"><span>TAM</span></div><div class="b" title="Компанії, що зростають і не мають COO, з бюджетом на консалтинг"><span>SAM</span></div><div class="c" title="Реалістична частка до 2031 р."><span>SOM</span></div></div>
+    <div class="ml">
+      <div class="glass rv" style="--d:2"><b>TAM</b><div><span class="num">≈ 9 000</span> компаній<div class="mut sm">10–50 осіб, ІТ, e-commerce, сервіси, Україна і Польща</div></div><div class="big num" style="font-size:28px">27 млн дол.</div></div>
+      <div class="glass rv" style="--d:3"><b>SAM</b><div><span class="num">≈ 1 500</span> компаній<div class="mut sm">ростуть і не мають COO</div></div><div class="big num" style="font-size:28px">4,5 млн дол.</div></div>
+      <div class="glass rv" style="--d:4"><b style="color:var(--red)">SOM</b><div><span class="num">60–70</span> активних клієнтів<div class="mut sm">цільова частка до 2031 р.</div></div><div class="big num" style="font-size:28px">0,23 млн дол.</div></div>
+      <div class="mut sm rv" style="--d:5">Оцінка команди; середній бюджет клієнта на операційний консалтинг – 3 тис. дол./рік</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 CLIENTS & COMPETITORS -->
+<style>
+.cc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;flex:1}
+.segs{display:flex;flex-direction:column;gap:10px}
+.segs .glass{padding:14px 18px}
+.segs b{font-size:16px}.segs .p{font-size:12px;color:var(--red);margin-left:6px}
+.map{position:relative;min-height:340px}
+.map .ax{position:absolute;background:rgba(255,255,255,.14)}
+.map .q{position:absolute;font-size:12px;color:var(--dim)}
+.pt{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;font-size:14px;cursor:default;white-space:nowrap}
+.pt i{width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(142,167,216,.15)}
+.pt.me i{width:22px;height:22px;background:var(--red);box-shadow:0 0 0 10px rgba(240,106,95,.2)}
+.pt.me{font-weight:650}
+.s.on .pt{animation:drop .7s cubic-bezier(.2,.7,.2,1.2) both;animation-delay:calc(var(--d)*150ms + 300ms)}
+@keyframes drop{from{opacity:0;transform:translate(-50%,-160%)}}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Клієнти та конкуренти</div><h2>Єдині, хто поєднує персоналізований аудит із власною платформою</h2></div>
+  <div class="cc">
+    <div class="segs">
+      <div class="glass rv" style="--d:1"><b>А. Стартапи pre-seed / seed</b><span class="p">пріоритет</span><div class="mut sm">10–20 осіб, засновники перевантажені · Start/Core, менторинг</div></div>
+      <div class="glass rv" style="--d:2"><b>Б. Учасники акселераторів</b><span class="p">пріоритет</span><div class="mut sm">YEP, Sigma, Sector X; є грантові кошти · Core, SaaS</div></div>
+      <div class="glass rv" style="--d:3"><b>В. Продуктові команди перед раундом</b><div class="mut sm">20–30 осіб, Україна і Польща · Plus, buyout</div></div>
+      <div class="glass rv" style="--d:4"><b>Г. Сервісні МСП</b><div class="mut sm">агенції, студії, e-commerce до 50 осіб · Core, SaaS</div></div>
+    </div>
+    <div class="glass map rv" style="--d:2" id="map">
+      <div class="ax" style="left:8%;right:6%;top:50%;height:1px"></div><div class="ax" style="top:8%;bottom:10%;left:50%;width:1px"></div>
+      <div class="q" style="left:8%;top:calc(50% + 8px)">Шаблонність</div><div class="q" style="right:6%;top:calc(50% + 8px)">Персоналізація</div>
+      <div class="q" style="left:52%;top:3%">Консалтинг + продукт</div><div class="q" style="left:52%;bottom:4%">Лише софт або консультації</div>
+      <div class="pt" style="left:24%;top:30%;--d:1" data-t="SmartExpert · SaaS · 30–50 дол./міс · база знань, онбординг"><i></i>SmartExpert</div>
+      <div class="pt" style="left:34%;top:40%;--d:2" data-t="AcademyOcean · SaaS + AI · від 88 дол./міс · AI-навчання"><i></i>AcademyOcean</div>
+      <div class="pt" style="left:20%;top:64%;--d:3" data-t="SkillsUp · SaaS · ≈ 50 дол./міс · оцінка компетенцій"><i></i>SkillsUp</div>
+      <div class="pt" style="left:64%;top:74%;--d:4" data-t="Фрилансери / fractional COO · 25–60 дол./год · індивідуальна допомога"><i></i>Фрилансери, fractional COO</div>
+      <div class="pt me" style="left:76%;top:24%;--d:6" data-t="aXento · аудит 700–1 700 дол., продукт 50–200 дол./міс"><i></i>aXento</div>
+      <div class="tip" id="mapTip"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 10 INITIATION -->
+<style>
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kp .glass{padding:18px 20px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:30px 20px 22px}
+.tl::before{content:"";position:absolute;left:20px;right:20px;top:38px;height:2px;background:linear-gradient(90deg,var(--red),rgba(240,106,95,.15));transform-origin:left;transform:scaleX(0);transition:transform 2.2s ease}
+.s.on .tl::before{transform:none}
+.tl div{padding-top:22px;position:relative;font-size:14px}
+.tl div::before{content:"";position:absolute;top:2px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--red)}
+.tl b{display:block;font-size:13px;color:var(--red);margin-bottom:4px}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Результати фази ініціації</div><h2>Попит уже підтверджено продажами</h2></div>
+  <div class="kp">
+    <div class="glass rv" style="--d:1"><div class="big num" data-count="20">20</div><div class="mut">інтерв'ю із засновниками</div></div>
+    <div class="glass rv" style="--d:2"><div class="big num" data-count="3">3</div><div class="mut">пілотні кейси</div></div>
+    <div class="glass rv" style="--d:3"><div class="big num" style="color:var(--red)" data-count="2">2</div><div class="mut">платні аудити по 1 000 дол.</div></div>
+    <div class="glass rv" style="--d:4"><div class="big num" data-count="1">1</div><div class="mut">прототип платформи</div></div>
+  </div>
+  <div class="glass tl rv" style="--d:5">
+    <div class="rv" style="--d:6"><b>черв.–лип. 2025</b>Команда і перший бізнес-план</div>
+    <div class="rv" style="--d:7"><b>серп.–вер. 2025</b>ICP і 20 інтерв'ю</div>
+    <div class="rv" style="--d:8"><b>жовт.–груд. 2025</b>Два безоплатні пілотні аудити</div>
+    <div class="rv" style="--d:9"><b>січ.–трав. 2026</b>Третій пілот і прототип MVP</div>
+    <div class="rv" style="--d:10"><b>черв.–серп. 2026</b>Два платні аудити, сторінка в LinkedIn</div>
+    <div class="rv" style="--d:11"><b>15.09.2026</b>Реєстрація ТОВ «Аксенто Солюшнз»</div>
+  </div>
+  <div class="mut sm rv" style="--d:12">Пілотний період: дохід 84 тис. грн, витрати 245 тис. грн – інвестиція в кейси, прототип і підтвердження готовності платити</div>
+</div></section>
+
+<!-- 11 GTM -->
+<style>
+.gt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;flex:1}
+.fun{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px}
+.fun div{height:62px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:15px;width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1);overflow:hidden;white-space:nowrap}
+.fun b{font-size:20px}
+.dn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:18px}
+.dn .fig{min-height:240px}
+.lg{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.lg div{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:4px 8px;border-radius:10px;transition:background .2s}
+.lg div.h{background:rgba(255,255,255,.08)}
+
+</style>
+<section class="s" data-k="gtm"><div class="w">
+  <div class="rv"><div class="lab">Залучення клієнтів</div><h2>Воронка продажів і бюджет на 2027 рік</h2></div>
+  <div class="gt">
+    <div class="glass fun rv" style="--d:1" id="fun">
+      <div data-w="100" style="background:rgba(142,167,216,.35)"><span>Outreach-контакти</span><b class="num">50–100 / тиж.</b></div>
+      <div data-w="88" style="background:rgba(142,167,216,.45)"><span>Нові ліди за рік</span><b class="num">85</b></div>
+      <div data-w="76" style="background:rgba(216,195,162,.45)"><span>Аудити</span><b class="num">10</b></div>
+      <div data-w="64" style="background:rgba(240,106,95,.55)"><span>Менторинг</span><b class="num">24 кл.-міс.</b></div>
+      <div class="mut sm" style="width:auto;height:auto;margin-top:8px;white-space:normal;text-align:center">Канали: LinkedIn · email · Telegram-спільноти · акселератори та VC · сайт · події</div>
+    </div>
+    <div class="glass dn rv" style="--d:2"><div class="fig"><svg id="donB"></svg></div><div><div class="mut sm">Рекламний бюджет, тис. грн</div><div class="big num" style="margin:4px 0 12px">200</div><div class="lg" id="lgB"></div></div></div>
+  </div>
+</div></section>
+
+<!-- 12 REVENUE -->
+<style>
+.rvn{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;flex:1}
+.rvn .fig{min-height:340px}
+.leg{display:flex;flex-wrap:wrap;gap:8px}
+.share{display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px}
+</style>
+<section class="s" data-k="rev"><div class="w">
+  <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px"><div><div class="lab">Бізнес-модель</div><h2>Дохід зростає до 9,8 млн грн у 2031 році</h2></div><div class="leg" id="legR"></div></div>
+  <div class="rvn">
+    <div class="glass pad rv" style="--d:1;display:flex;flex-direction:column"><div class="mut sm">Дохід за джерелами, тис. грн</div><div class="fig"><svg id="revC"></svg></div></div>
+    <div class="glass share rv" style="--d:2"><div class="mut sm">Частка SaaS у доході</div><div class="big num"><span data-count="7">7</span> % → <span style="color:var(--red)" data-count="40">40</span> %</div><div class="mut">2027 → 2031. Повторюваний дохід, що не залежить від годин команди.</div><div class="mut sm" style="margin-top:10px">Курс 42 грн/дол.; середня ціна аудиту зростає з 1 150 до 1 400 дол.</div></div>
+  </div>
+</div></section>
+
+<!-- 13 FINANCE -->
+<style>
+.fn{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;flex:1}
+.kv{display:flex;flex-direction:column;gap:12px}
+.kv .glass{padding:16px 20px;flex:1;display:flex;flex-direction:column;justify-content:center}
+
+</style>
+<section class="s" data-k="fin"><div class="w">
+  <div class="rv"><div class="lab">Фінансовий прогноз</div><h2>Беззбитковість – на другий рік діяльності</h2></div>
+  <div class="fn">
+    <div class="glass pad rv" style="--d:1;display:flex;flex-direction:column"><div class="leg"><span class="chip"><i class="dot" style="background:var(--blue)"></i>Дохід</span><span class="chip"><i class="dot" style="background:rgba(255,255,255,.3)"></i>Операційні витрати</span><span class="chip"><i class="dot" style="background:var(--red)"></i>Чистий прибуток</span></div><div class="fig" style="margin-top:8px"><svg id="finC"></svg><div class="tip" id="finTip"></div></div></div>
+    <div class="kv">
+      <div class="glass rv" style="--d:2"><div class="mut sm">Беззбитковість</div><div class="big num">2028</div><div class="mut sm">запас фінансової міцності 0,3 % – ключова умова: план продажів 2027–2028</div></div>
+      <div class="glass rv" style="--d:3"><div class="mut sm">Рентабельність продажів 2031</div><div class="big num">36,7 %</div></div>
+      <div class="glass rv" style="--d:4"><div class="mut sm">Мінімальний залишок коштів</div><div class="big num">172 тис. грн</div><div class="mut sm">кінець 2027 р.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 14 EFFICIENCY -->
+<style>
+.ks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ks .glass{padding:16px 18px}
+.ks .big{font-size:36px}
+.ef{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:18px;flex:1}
+.ef .fig{min-height:300px}
+
+</style>
+<section class="s" data-k="eff"><div class="w">
+  <div class="rv"><div class="lab">Оцінка ефективності</div><h2>Проєкт окупається менш ніж за 3 роки</h2></div>
+  <div class="ks">
+    <div class="glass rv" style="--d:1"><div class="mut sm">NPV, тис. грн</div><div class="big num" id="kNpv">1 894,5</div></div>
+    <div class="glass rv" style="--d:2"><div class="mut sm">IRR</div><div class="big num">65,9 %</div></div>
+    <div class="glass rv" style="--d:3"><div class="mut sm">PI</div><div class="big num" id="kPi">2,87</div></div>
+    <div class="glass rv" style="--d:4"><div class="mut sm">Окупність, років</div><div class="big num">2,76</div></div>
+    <div class="glass rv" style="--d:5"><div class="mut sm">Дисконтована, років</div><div class="big num" id="kDpp">3,29</div></div>
+  </div>
+  <div class="ef">
+    <div class="glass pad rv" style="--d:6;display:flex;flex-direction:column"><div class="leg"><span class="chip"><i class="dot" style="background:var(--blue)"></i>Кумулятивний грошовий потік</span><span class="chip"><i class="dot" style="background:var(--red)"></i>Кумулятивний дисконтований потік</span></div><div class="fig" style="margin-top:8px"><svg id="effC"></svg></div></div>
+    <div class="glass pad rv" style="--d:7;display:flex;flex-direction:column;justify-content:center;gap:8px">
+      <label for="rate" class="mut">Ставка дисконтування: <b id="rateV" class="num" style="color:var(--ink)">25 %</b></label>
+      <input id="rate" type="range" min="15" max="35" value="25" step="1">
+      <div class="mut sm">NPV при цій ставці</div><div class="big num" id="npvLive">1 894,5</div>
+      <div class="mut sm">IRR 65,9 % – ставка, за якої NPV = 0. Базовий розрахунок: 25 %, горизонт 5 років, інвестиції 714 тис. грн.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 15 RISKS -->
+<style>
+.rk{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;flex:1}
+.mx{position:relative;display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(46px,1fr)) 24px;gap:4px;padding:18px;min-height:340px}
+.mx .c{border-radius:10px}
+.mx .yl,.mx .xl{font-size:12px;color:var(--dim);display:grid;place-items:center}
+.rd{position:absolute;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:650;background:rgba(21,22,26,.85);border:2px solid var(--ink);transform:translate(-50%,-50%);cursor:pointer;transition:transform .2s}
+.rd:hover,.rd:focus{transform:translate(-50%,-50%) scale(1.15)}
+.sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;height:220px;position:relative}
+.sc .z{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.25)}
+.sc div.col{position:relative;display:flex;flex-direction:column;align-items:center;font-size:14px}
+.sc .bb{position:absolute;left:18%;right:18%;border-radius:10px;transition:height 1s cubic-bezier(.2,.7,.2,1);height:0}
+.sc .vl{position:absolute;font-weight:650;white-space:nowrap}
+.sc .nm{position:absolute;bottom:-24px;color:var(--mut);font-size:13px;white-space:nowrap}
+
+</style>
+<section class="s" data-k="risk"><div class="w">
+  <div class="rv"><div class="lab">Управління ризиками</div><h2>Головний ризик – обсяг продажів, і ми знаємо, як ним керувати</h2></div>
+  <div class="rk">
+    <div class="glass rv" style="--d:1;position:relative;display:flex;flex-direction:column"><div class="mut sm" style="padding:16px 18px 0">Матриця ризиків: вплив ↑ × ймовірність →, шкала 1–5. Наведіть на ризик, щоб побачити захід протидії</div><div class="mx" id="mx" style="flex:1"></div><div class="tip" id="rTip"></div></div>
+    <div class="glass pad rv" style="--d:2;display:flex;flex-direction:column;gap:10px">
+      <div class="mut sm">Сценарний аналіз NPV, тис. грн</div>
+      <div class="sc" id="sc" style="margin-bottom:24px"></div>
+      <div style="margin-top:10px">Очікуваний NPV <b class="num">1 613,4 тис. грн</b></div>
+      <div class="mut sm">Ймовірність додатного NPV ≈ 75 % · σ = 1 614,5 · CV = 1,00 – високий ризик, типовий для стартапу</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 16 TEAM -->
+<style>
+.tm{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;flex:1}
+.org{padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.onode{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--ln);text-align:center;font-size:15px;transition:.25s}
+.onode.hl{background:rgba(240,106,95,.2);border-color:rgba(240,106,95,.6)}
+.orow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;width:100%}
+.vl2{width:1px;height:22px;background:rgba(255,255,255,.25)}
+.ppl{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.pp{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;padding:10px 14px;cursor:default}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:650;background:linear-gradient(140deg,rgba(240,106,95,.5),rgba(142,167,216,.4))}
+.pp small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.pp:hover,.pp:focus{background:var(--gl2)}
+.hire{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:14px}
+
+</style>
+<section class="s"><div class="w">
+  <div class="rv"><div class="lab">Команда та організаційна структура</div><h2>Лінійно-функціональна структура з елементами проєктно-цільової</h2></div>
+  <div class="tm">
+    <div class="glass org rv" style="--d:1">
+      <div class="onode">Загальні збори учасників<br><span class="mut sm">5 засновників по 20 %</span></div><div class="vl2"></div>
+      <div class="onode" data-p="0">Директор (CEO/COO)</div><div class="vl2"></div>
+      <div class="orow"><div class="onode" data-p="1">CMO</div><div class="onode" data-p="2">CBDO</div><div class="onode" data-p="3">CDO</div><div class="onode" data-p="4">CTO</div><div class="onode">Аутсорс</div></div>
+      <div class="orow mut sm" style="text-align:center"><div>дизайнер, контент</div><div>менеджер з розвитку (2029)</div><div>аналітик (2030), проєктні команди</div><div>розробник (2028)</div><div>бухгалтер, юрист, експерти</div></div>
+      <div class="hire mut" style="margin-top:14px">Команда зросте з <b style="color:var(--ink)">5</b> до <b style="color:var(--ink)">8</b> осіб у 2031 р.</div>
+    </div>
+    <div class="ppl" id="ppl"></div>
+  </div>
+</div></section>
+
+<!-- 17 GANTT -->
+<style>
+.gn{padding:18px 18px 14px;flex:1;display:flex;flex-direction:column}
+.gh,.gr{display:grid;grid-template-columns:minmax(150px,1.4fr) repeat(15,minmax(0,1fr));align-items:center}
+.gh span{font-size:12px;color:var(--dim);text-align:center}
+.gr{min-height:58px;border-top:1px solid rgba(255,255,255,.06)}
+.gr .nm{font-size:14px;padding-right:10px;line-height:1.25}
+.gr .nm b{color:var(--mut);font-weight:600;margin-right:6px}
+.gb{height:22px;border-radius:8px;background:rgba(255,255,255,.18);transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.7,.2,1);position:relative}
+.gb.cr{background:linear-gradient(90deg,#f06a5f,#f3907f)}
+.s.on .gb{transform:none}
+.net{flex:1;min-height:300px}
+.now{position:absolute;top:0;bottom:0;width:2px;background:var(--teal);opacity:.7}
+
+</style>
+<section class="s" data-k="gantt"><div class="w">
+  <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px"><div><div class="lab">Календарний план</div><h2>Критичний шлях A–B–D–F–G – 11 місяців</h2></div>
+    <div class="seg" id="gSeg"><button class="act" data-v="0">Діаграма Ганта</button><button data-v="1">Мережевий графік</button></div></div>
+  <div class="glass gn rv" style="--d:1"><div id="gantt" style="position:relative;overflow-x:auto"></div><div class="fig net" hidden id="netW"><svg id="net"></svg></div>
+    <div class="mut sm" style="margin-top:10px">Помаранчевим – критичний шлях; роботи C і E мають резерв часу. Бірюзова лінія – грудень 2026.</div></div>
+</div></section>
+
+<!-- 18 INVESTMENT -->
+<style>
+.iv{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;flex:1}
+.iv .dn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.src{display:flex;flex-direction:column;gap:14px;padding:22px}
+.sb{height:46px;border-radius:14px;overflow:hidden;display:flex}
+.sb div{display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:14px;white-space:nowrap}
+
+</style>
+<section class="s" data-k="inv"><div class="w">
+  <div class="rv" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px"><div><div class="lab">Програма інвестування</div><h2>Потреба у фінансуванні – <span class="cur" data-v="1260">1 260 тис. грн</span></h2></div>
+    <div class="seg" id="cSeg"><button class="act" data-v="0">грн</button><button data-v="1">дол.</button></div></div>
+  <div class="iv">
+    <div class="glass dn rv" style="--d:1"><div class="fig" style="min-height:280px"><svg id="donI"></svg></div><div class="lg" id="lgI"></div></div>
+    <div class="glass src rv" style="--d:2">
+      <div class="mut sm">Джерела фінансування</div>
+      <div class="sb"><div style="width:36.5%;background:rgba(142,167,216,.45)">37 %</div><div style="width:63.5%;background:rgba(240,106,95,.5)">63 %</div></div>
+      <div style="display:flex;justify-content:space-between;gap:10px"><span>Власні кошти засновників</span><b class="cur num" data-v="460">460 тис. грн</b></div>
+      <div style="display:flex;justify-content:space-between;gap:10px"><span>Грантове фінансування</span><b class="cur num" data-v="800">800 тис. грн</b></div>
+      <div class="mut sm">Строк: IV кв. 2026 – II кв. 2027. Альтернатива гранту – бізнес-ангел за 10–15 % або поетапна розробка платформи.</div>
+      <div class="glass" style="padding:14px 16px;margin-top:auto">Результат вкладень: <b>NPV 1,9 млн грн · IRR 65,9 % · окупність 2,8 року</b></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 19 CONCLUSIONS -->
+<style>
+.t19 .w{justify-content:center}
+.cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cl .glass{padding:18px 20px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
+.ck{width:30px;height:30px;border-radius:50%;background:rgba(134,189,180,.2);display:grid;place-items:center}
+.ck svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30}
+.s.on .ck svg{animation:dr .6s ease forwards;animation-delay:calc(var(--d)*160ms + 500ms)}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+
+</style>
+<section class="s t19"><div class="nodes" id="n19"></div><div class="w">
+  <img class="rv" src="data:image/png;base64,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" alt="aXento.solutions" style="width:min(240px,50%)">
+  <div class="rv" style="--d:1"><div class="lab">Висновки</div><h2>Проєкт є доцільним до реалізації</h2></div>
+  <div class="cl">
+    <div class="glass rv" style="--d:2"><span class="ck"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-8"/></svg></span><div>Попит підтверджено: 3 пілоти і 2 платні клієнти</div></div>
+    <div class="glass rv" style="--d:3"><span class="ck"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-8"/></svg></span><div>Календарний план із критичним шляхом 11 місяців</div></div>
+    <div class="glass rv" style="--d:4"><span class="ck"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-8"/></svg></span><div>NPV 1 894,5 тис. грн, IRR 65,9 %, окупність 2,76 року</div></div>
+    <div class="glass rv" style="--d:5"><span class="ck"><svg viewBox="0 0 20 20"><path d="M4 10l4 4 8-8"/></svg></span><div>Ризики ідентифіковано, ключовий – обсяг продажів; заходи протидії визначено</div></div>
+  </div>
+  <div class="rv" style="--d:6"><h2 style="font-size:34px">Дякуємо за увагу! Ваші запитання</h2><div class="mut" style="margin-top:6px">hello@axento.solutions · axento.solutions</div></div>
+  <div class="jump rv" style="--d:7"><button class="chip" data-go="12">Фінанси</button><button class="chip" data-go="16">Календарний план</button><button class="chip" data-go="14">Ризики</button><button class="chip" data-go="13">Ефективність</button></div>
+</div></section>
+
+</main>
+
+<nav class="bar glass" aria-label="Навігація">
+  <img src="data:image/png;base64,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" alt="">
+  <div class="prog"><i id="pg"></i></div>
+  <span class="cnt num" id="cn">1 / 19</span>
+  <button class="ib" id="bp" aria-label="Попередній слайд"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button class="ib" id="bn" aria-label="Наступний слайд"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+  <button class="ib" id="bf" aria-label="На весь екран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=$$('.s'),N=S.length;
+const fmt=(v,d=1)=>v.toLocaleString('uk-UA',{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ /g,' ');
+const C={red:'#f06a5f',blue:'#8ea7d8',sand:'#d8c3a2',teal:'#86bdb4',mut:'rgba(236,237,242,.62)',ln:'rgba(255,255,255,.1)'};
+const yrs=['2027','2028','2029','2030','2031'];
+
+/* nodes chaos -> order */
+function nodes(id,n){const el=$(id);if(!el)return;let s=7,r=()=>(s=s*16807%2147483647)/2147483647;let h='';for(let i=0;i<n;i++){const col=i%8,row=Math.floor(i/8);h+=`<b class="${i%9==4?'rd':''}" style="--x0:${(r()*100).toFixed(1)}%;--y0:${(r()*100).toFixed(1)}%;--x1:${70+col*3.6}%;--y1:${12+row*7}%"></b>`}el.innerHTML=h}
+nodes('#n1',32);nodes('#n19',32);
+
+/* counters */
+function counts(sl){sl.querySelectorAll('[data-count]').forEach(e=>{const t=+e.dataset.count,t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1100);e.textContent=Math.round(t*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+/* svg helpers */
+const svg=(el,W,H,inner)=>{el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.innerHTML=inner};
+function axisY(W,H,m,min,max,step,f){let h='';for(let v=Math.ceil(min/step)*step+0;v<=max;v+=step){v=v||0;const y=m.t+(H-m.t-m.b)*(1-(v-min)/(max-min));h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${v==0?'rgba(255,255,255,.35)':C.ln}"/><text x="${m.l-8}" y="${y+4}" text-anchor="end">${f(v)}</text>`}return h}
+const th=v=>v.toLocaleString('uk-UA').replace(/ /g,' ');
+
+/* revenue stacked */
+const REV=[{n:'Аудити',c:C.sand,d:[483,945,1310.4,1587.6,1764]},{n:'Менторинг',c:C.blue,d:[403.2,1134,2016,2520,3024]},{n:'SaaS',c:C.red,d:[84,604.8,1512,2721.6,3931.2]},{n:'Buyout',c:C.teal,d:[168,567,840,1050,1050]}];
+const revOn=REV.map(()=>true);
+$('#legR').innerHTML=REV.map((r,i)=>`<button class="chip" data-i="${i}"><i class="dot" style="background:${r.c}"></i>${r.n}</button>`).join('');
+$('#legR').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;revOn[i]=!revOn[i];b.classList.toggle('off',!revOn[i]);drawRev()};
+function drawRev(){const el=$('#revC'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const m={l:58,r:10,t:26,b:28};const max=10000;const bw=(W-m.l-m.r)/5;let h=axisY(W,H,m,0,max,2000,v=>th(v));
+ yrs.forEach((y,i)=>{let acc=0;const x=m.l+bw*i+bw*.2,w=bw*.6;REV.forEach((r,k)=>{if(!revOn[k])return;const v=r.d[i],y1=m.t+(H-m.t-m.b)*(1-(acc+v)/max),hh=(H-m.t-m.b)*v/max;h+=`<rect class="grow" style="animation-delay:${i*120+k*90}ms" x="${x}" y="${y1}" width="${w}" height="${Math.max(0,hh-2)}" rx="6" fill="${r.c}" fill-opacity=".8"><title>${r.n}, ${y}: ${fmt(v)} тис. грн</title></rect>`;acc+=v});
+ h+=`<text x="${x+w/2}" y="${m.t+(H-m.t-m.b)*(1-acc/max)-8}" text-anchor="middle" style="fill:#ecedf2;font-weight:600">${th(Math.round(acc))}</text><text x="${x+w/2}" y="${H-8}" text-anchor="middle">${y}</text>`});svg(el,W,H,h)}
+
+/* finance combo */
+const FIN={rev:[1138.2,3250.8,5678.4,7879.2,9769.2],cost:[1455,2883,4241,5015,5699],np:[-569.7,9.3,957.5,2470.2,3581.7],eb:[-316.8,367.8,1437.4,2864.2,4070.2]};
+function drawFin(){const el=$('#finC'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const m={l:58,r:14,t:16,b:28},min=-1000,max=10000;const Y=v=>m.t+(H-m.t-m.b)*(1-(v-min)/(max-min));const bw=(W-m.l-m.r)/5;let h=axisY(W,H,m,min,max,2000,v=>th(v));
+ yrs.forEach((y,i)=>{const x=m.l+bw*i;h+=`<rect class="grow" style="animation-delay:${i*120}ms" x="${x+bw*.16}" y="${Y(FIN.rev[i])}" width="${bw*.32}" height="${Y(0)-Y(FIN.rev[i])}" rx="6" fill="${C.blue}" fill-opacity=".75"/><rect class="grow" style="animation-delay:${i*120+60}ms" x="${x+bw*.52}" y="${Y(FIN.cost[i])}" width="${bw*.32}" height="${Y(0)-Y(FIN.cost[i])}" rx="6" fill="rgba(255,255,255,.28)"/><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${y}</text><rect x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent" data-i="${i}" class="hz"/>`});
+ const pts=FIN.np.map((v,i)=>[m.l+bw*i+bw/2,Y(v)]);h+=`<polyline class="draw" points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${C.red}" stroke-width="3" stroke-linejoin="round"/>`;
+ pts.forEach((p,i)=>h+=`<circle class="pop" style="animation-delay:${600+i*200}ms;transform-origin:${p[0]}px ${p[1]}px" cx="${p[0]}" cy="${p[1]}" r="5" fill="${C.red}"/><text x="${p[0]}" y="${p[1]-12}" text-anchor="middle" style="fill:#ffb0a8;font-weight:600">${th(Math.round(FIN.np[i]))}</text>`);
+ h+=`<g class="pop" style="animation-delay:1.6s;transform-origin:${pts[1][0]}px ${pts[1][1]}px"><circle cx="${pts[1][0]}" cy="${pts[1][1]}" r="14" fill="none" stroke="${C.teal}" stroke-width="2"/><text x="${pts[1][0]+18}" y="${pts[1][1]+26}" style="fill:${C.teal}">Точка беззбитковості</text></g>`;
+ svg(el,W,H,h);el.querySelectorAll('.hz').forEach(r=>{r.onmousemove=e=>{const i=+r.dataset.i,t=$('#finTip');t.innerHTML=`<b>${yrs[i]}</b><br>Дохід: ${fmt(FIN.rev[i])}<br>Витрати: ${fmt(FIN.cost[i])}<br>EBITDA: ${fmt(FIN.eb[i])}<br>Чистий прибуток: ${fmt(FIN.np[i])}<br><span class="mut">тис. грн</span>`;const b=el.getBoundingClientRect();const k=window.K||1;t.style.left=Math.min((e.clientX-b.left)/k+14,W-200)+'px';t.style.top=((e.clientY-b.top)/k-20)+'px';t.classList.add('v')};r.onmouseleave=()=>$('#finTip').classList.remove('v')})}
+
+/* efficiency */
+const CF=[-714,-373.7,205.3,1153.5,2470.2,3581.7];
+function npvAt(r){return CF.reduce((a,c,t)=>a+c/(1+r)**t,0)}
+function drawEff(){const el=$('#effC'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const r=+$('#rate').value/100;const m={l:58,r:24,t:18,b:28},min=-1500,max=7000;const Y=v=>m.t+(H-m.t-m.b)*(1-(v-min)/(max-min));const X=i=>m.l+(W-m.l-m.r)*i/5;
+ let c1=[],c2=[],a=0,b=0;CF.forEach((c,t)=>{a+=c;b+=c/(1+r)**t;c1.push(a);c2.push(b)});
+ let h=axisY(W,H,m,min,max,1500,v=>th(v));['2026','2027','2028','2029','2030','2031'].forEach((y,i)=>h+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${y}</text>`);
+ const line=(d,c,cls)=>`<polyline class="${cls}" points="${d.map((v,i)=>X(i)+','+Y(v)).join(' ')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`+d.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="4" fill="${c}"/>`).join('');
+ h+=line(c1,C.blue,'draw')+line(c2,C.red,'draw');
+ [[c1,C.blue,'Окупність'],[c2,C.red,'Дисконтована окупність']].forEach(([d,c,l],k)=>{for(let i=1;i<6;i++)if(d[i-1]<0&&d[i]>=0){const x=X(i-1)+(X(i)-X(i-1))*(-d[i-1])/(d[i]-d[i-1]);h+=`<circle cx="${x}" cy="${Y(0)}" r="6" fill="none" stroke="${c}" stroke-width="2"/><text x="${x+(k?10:-10)}" y="${Y(0)+(k?22:-12)}" text-anchor="${k?'start':'end'}" style="fill:${c}">${l}</text>`;break}});
+ h+=`<text x="${X(5)-6}" y="${Y(c1[5])-12}" text-anchor="end" style="fill:#ecedf2;font-weight:600">${fmt(c1[5])}</text><text x="${X(5)-6}" y="${Y(c2[5])-12}" text-anchor="end" style="fill:#ffb0a8;font-weight:600">${fmt(c2[5])}</text>`;
+ svg(el,W,H,h)}
+function rateUpd(redraw){const v=+$('#rate').value,r=v/100;$('#rate').style.setProperty('--p',((v-15)/20*100)+'%');$('#rateV').textContent=v+' %';const n=npvAt(r);$('#npvLive').textContent=fmt(n);$('#kNpv').textContent=fmt(n);
+ const pv=CF.map((c,t)=>c/(1+r)**t),pos=pv.filter(x=>x>0).reduce((a,b)=>a+b,0),neg=-pv.filter(x=>x<0).reduce((a,b)=>a+b,0);$('#kPi').textContent=fmt(pos/neg,2);
+ let a=0,d='–';for(let t=0;t<6;t++){const p=a;a+=pv[t];if(t>0&&p<0&&a>=0){d=fmt(t-1+(-p)/pv[t],2);break}}$('#kDpp').textContent=d;if(redraw)drawEff()}
+$('#rate').oninput=()=>{rateUpd(false);const el=$('#effC');drawEff();el.querySelectorAll('.draw').forEach(p=>p.classList.remove('draw'))};
+
+/* donuts */
+function donut(el,lg,data,unit){const W=el.clientWidth,H=el.clientHeight;if(!W)return;const R=Math.min(W,H)/2-8,ri=R*.62,cx=W/2,cy=H/2,tot=data.reduce((a,b)=>a+b.v,0);let a0=-Math.PI/2,h='';
+ data.forEach((d,i)=>{const a1=a0+2*Math.PI*d.v/tot,lg2=a1-a0>Math.PI?1:0;const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const [x1,y1]=p(R,a0),[x2,y2]=p(R,a1),[x3,y3]=p(ri,a1),[x4,y4]=p(ri,a0);const mid=(a0+a1)/2;
+ h+=`<path class="pop sl" data-i="${i}" style="animation-delay:${i*110}ms;transform-origin:${cx}px ${cy}px;transition:transform .25s;cursor:pointer" d="M${x1} ${y1}A${R} ${R} 0 ${lg2} 1 ${x2} ${y2}L${x3} ${y3}A${ri} ${ri} 0 ${lg2} 0 ${x4} ${y4}Z" fill="${d.c}" fill-opacity=".85" data-dx="${Math.cos(mid)*8}" data-dy="${Math.sin(mid)*8}"><title>${d.n}: ${d.v} ${unit}</title></path>`;a0=a1});
+ h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" style="fill:#ecedf2;font-size:22px;font-weight:650" id="${el.id}T">${th(tot)}</text><text x="${cx}" y="${cy+18}" text-anchor="middle">${unit}</text>`;svg(el,W,H,h);
+ lg.innerHTML=data.map((d,i)=>`<div data-i="${i}"><span style="display:flex;gap:8px;align-items:center"><i class="dot" style="background:${d.c}"></i>${d.n}</span><b class="num">${d.v}</b></div>`).join('');
+ const hl=(i,on)=>{const p=el.querySelector(`.sl[data-i="${i}"]`);if(p)p.style.transform=on?`translate(${p.dataset.dx}px,${p.dataset.dy}px)`:'';const r=lg.children[i];if(r)r.classList.toggle('h',on)};
+ el.querySelectorAll('.sl').forEach(p=>{p.onmouseenter=()=>hl(+p.dataset.i,1);p.onmouseleave=()=>hl(+p.dataset.i,0)});[...lg.children].forEach(r=>{r.onmouseenter=()=>hl(+r.dataset.i,1);r.onmouseleave=()=>hl(+r.dataset.i,0)})}
+const BUD=[{n:'Реклама в LinkedIn',v:60,c:C.red},{n:'Контент і дизайн',v:48,c:C.blue},{n:'Маркетингові дослідження',v:25,c:C.sand},{n:'Telegram-спільноти',v:24,c:C.teal},{n:'Події',v:23,c:'#b9a4c9'},{n:'Сайт і SEO',v:20,c:'#9aa0ac'}];
+let usd=false;const INV=[{n:'Резерв оборотних коштів',v:546,c:C.teal},{n:'Розробка MVP',v:378,c:C.red},{n:'Сайт',v:105,c:C.blue},{n:'Обладнання',v:105,c:C.sand},{n:'Стартовий маркетинг',v:84,c:'#b9a4c9'},{n:'Юридичне оформлення',v:42,c:'#9aa0ac'}];
+const drawBud=()=>donut($('#donB'),$('#lgB'),BUD,'тис. грн');
+const drawInv=()=>donut($('#donI'),$('#lgI'),INV.map(d=>({...d,v:usd?+(d.v/42).toFixed(1):d.v})),usd?'тис. дол.':'тис. грн');
+$('#cSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;usd=b.dataset.v=='1';$$('#cSeg button').forEach(x=>x.classList.toggle('act',x==b));$$('.cur').forEach(c=>{const v=+c.dataset.v;c.textContent=usd?`${fmt(v/42,1)} тис. дол.`:`${th(v)} тис. грн`});drawInv()};
+
+/* COO calc */
+function calc(){const m=+$('#mo').value;$('#mo').style.setProperty('--p',((m-1)/11*100)+'%');$('#mov').textContent=m;$('#sav').textContent=th(1400*m)+' дол.';$('#sav2').textContent=`Найм COO: ${th(1800*m)} дол. · aXento: ${th(400*m)} дол.`}
+$('#mo').oninput=calc;calc();
+
+/* process */
+const STEPS=[['Лід і діагностичний дзвінок','1–3 дні','Короткий дзвінок із засновником, визначаємо болі і пакет аудиту','Зрозумілий обсяг робіт і ціна'],['Договір і передоплата 50 %','1–2 дні','Підписуємо договір і NDA, узгоджуємо графік інтерв\'ю','Фіксовані строки і вартість'],['Аудит','5–10 днів','Інтерв\'ю з C-level, опитування працівників, участь у мітингах, аналіз інструментів','Повна картина процесів зсередини'],['Аналіз і звіт','5–7 днів','Карта процесів, вузькі місця, пріоритизовані рекомендації','Звіт із рекомендаціями'],['Презентація рекомендацій','1 день','Презентуємо висновки власникам і менеджменту, погоджуємо план змін','Затверджений план впровадження'],['Впровадження, менторинг, платформа','1–6 міс.','Ролі, регламенти, KPI; регулярні сесії; підключення платформи','Операційна модель, що працює без нас']];
+$('#route').insertAdjacentHTML('beforeend',STEPS.map((s,i)=>`<button class="st${i==2?' act':''}" data-i="${i}"><div class="cir">${i+1}</div><b>${s[0]}</b><span>${s[1]}</span></button>`).join(''));
+const step=i=>{$$('.st').forEach(b=>b.classList.toggle('act',+b.dataset.i==i));$('#dWhat').textContent=STEPS[i][2];$('#dGet').textContent=STEPS[i][3]};step(2);
+$('#route').onclick=e=>{const b=e.target.closest('.st');if(b)step(+b.dataset.i)};
+
+/* packages */
+$('#pkSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#pkSeg button').forEach(x=>x.classList.toggle('act',x==b));const s=b.dataset.v=='1';$('#pkOnce').hidden=s;$('#pkSub').hidden=!s};
+$$('.pk').forEach(p=>p.onclick=()=>p.classList.toggle('f'));
+
+/* platform live */
+let pt=null;const LD=[62,78,91,55,70,84,48];$('#ld').innerHTML=LD.map(()=>'<i></i>').join('');
+function plat(){const bars=$$('#ld i');bars.forEach((b,i)=>{const v=Math.max(30,Math.min(98,LD[i]+Math.round((Math.random()-.5)*24)));b.style.height=v+'%';b.classList.toggle('hi',v>88)});
+ let pts=[],y=40;for(let i=0;i<=20;i++){y=Math.max(8,Math.min(52,y+(Math.random()-.55)*10));pts.push(`${i*15},${y.toFixed(1)}`)}$('#spark').innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="${C.red}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+ $('#m1').textContent=fmt(3+Math.random()*.8)+' дн.';$('#m2').textContent=(78+Math.round(Math.random()*8))+' %';$('#m3').textContent=146+Math.round(Math.random()*6)}
+$('#mods').onclick=e=>{const b=e.target.closest('button[data-m]');if(!b)return;$$('#mods button[data-m]').forEach(x=>x.classList.toggle('act',x==b));$$('.w1').forEach(w=>w.classList.toggle('hl',w.dataset.m==b.dataset.m))};
+
+/* competitor map tooltip */
+$$('#map .pt').forEach(p=>{p.onmouseenter=()=>{const t=$('#mapTip');t.textContent=p.dataset.t;t.style.left=Math.min(p.offsetLeft+16,$('#map').clientWidth-270)+'px';t.style.top=(p.offsetTop+18)+'px';t.classList.add('v')};p.onmouseleave=()=>$('#mapTip').classList.remove('v')});
+
+/* funnel */
+function fun(on){$$('#fun>div[data-w]').forEach((d,i)=>{d.style.transitionDelay=(i*150+200)+'ms';d.style.width=on?d.dataset.w+'%':'0'})}
+function coo(on){$$('.hb .fl').forEach((d,i)=>{d.style.transitionDelay=(i*150+300)+'ms';d.style.width=on?d.dataset.w+'%':'0'})}
+
+/* risks */
+const RISK=[['Недостатня генерація лідів',4,5,'Диверсифікація: LinkedIn, email, Telegram, акселератори; партнерства з VC'],['Мало кейсів, низька довіра',3,4,'Кейс-стаді, відгуки, гарантія повернення 50 % вартості аудиту Start'],['Неотримання гранту',3,4,'Заявки у 2–3 програми, бізнес-ангели, поетапна розробка'],['Монетизація платформи',3,4,'Старт із buyout, перехід на SaaS після підтвердження попиту'],['Війна, відключення світла',3,3,'Дистанційна робота, резервне живлення, хмара, клієнти в ЄС'],['Залежність від засновників',3,3,'Документування процесів, делегування, взаємозамінність ролей'],['AI-рішення конкурентів',3,3,'Персоналізація і поєднання консалтингу з продуктом'],['Юридичні ризики',2,3,'Типові договори, юрист на абонентському обслуговуванні'],['Валютний ризик',2,2,'Ціни в дол./євро, частина витрат у валюті']];
+function mx(){let h='';for(let im=5;im>=1;im--){h+=`<div class="yl">${im}</div>`;for(let p=1;p<=5;p++){const s=p*im,c=s>=15?'rgba(240,106,95,.38)':s>=10?'rgba(240,150,95,.22)':s>=6?'rgba(216,195,162,.16)':'rgba(255,255,255,.05)';h+=`<div class="c" style="background:${c}"></div>`}}
+ h+='<div></div>'+[1,2,3,4,5].map(p=>`<div class="xl">${p}</div>`).join('');$('#mx').innerHTML=h;
+ const g=$('#mx'),W=g.clientWidth,H=g.clientHeight,cw=(W-36-28-20)/5,chh=(H-36-24-20)/5;const seen={};
+ RISK.forEach((r,i)=>{const k=r[1]+'-'+r[2],n=seen[k]=(seen[k]||0)+1;const x=18+28+4+(r[1]-1)*(cw+4)+cw/2+(n-1)*30-(k=='3-4'||k=='3-3'?30:0),y=18+(5-r[2])*(chh+4)+chh/2;const d=document.createElement('button');d.className='rd pop';d.style.cssText=`left:${x}px;top:${y}px;animation-delay:${300+i*120}ms`;d.textContent=i+1;d.setAttribute('aria-label',r[0]);
+ const show=()=>{const t=$('#rTip'),oy=g.offsetTop;t.innerHTML=`<b>${r[0]}</b><br><span class="mut">Рівень ${r[1]*r[2]} (${r[1]} × ${r[2]})</span><br>${r[3]}`;t.style.left=Math.min(x+20,W-270)+'px';t.style.top=(y+oy+18)+'px';t.classList.add('v')};d.onmouseenter=show;d.onfocus=show;d.onmouseleave=d.onblur=()=>$('#rTip').classList.remove('v');g.appendChild(d)})}
+function sc(on){const el=$('#sc'),H=220,min=-1200,max=3800,Y=v=>H*(1-(v-min)/(max-min));const D=[['Песимістичний',-916.1,'–25 % доходу'],['Базовий',1894.5,'план'],['Оптимістичний',3580.8,'+15 % доходу']];
+ el.innerHTML=`<div class="z" style="top:${Y(0)}px"></div>`+D.map((d,i)=>{const top=d[1]>=0?Y(d[1]):Y(0),hh=Math.abs(Y(d[1])-Y(0));return `<div class="col"><div class="bb" style="top:${top}px;background:${d[1]<0?'rgba(240,106,95,.6)':i==1?'rgba(142,167,216,.6)':'rgba(134,189,180,.6)'};transition-delay:${i*200+200}ms" data-h="${hh}"></div><div class="vl num" style="top:${d[1]>=0?top-24:Y(0)-24}px">${fmt(d[1])}</div><div class="nm" style="top:${H+4}px">${d[0]}</div></div>`}).join('');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>el.querySelectorAll('.bb').forEach(b=>b.style.height=on?b.dataset.h+'px':'0')))}
+
+/* team */
+const PPL=[['СП','Софія Папірянська','CEO/COO · стратегія і фінанси','Стратегічне управління і фінансове планування, представництво перед клієнтами, інвесторами й грантодавцями, внутрішні процеси, KPI та OKR'],['ПМ','Павло Мурга','CMO · маркетинг і бренд','Маркетингова стратегія, позиціонування, контент (кейси, статті, LinkedIn), рекламний бюджет, сайт і SEO, події, дослідження'],['АМ','Анастасія Марич','CBDO · продажі і партнерства','План продажів і воронка, outreach, CRM, переговори й договори, партнерства з акселераторами та VC, вихід на ринок Польщі'],['МП','Марія Первак','CDO · надання послуг','Планування та проведення аудитів, проєктні команди, строки і якість звітів, NPS, післяпроєктний супровід'],['МР','Михайло Радик','CTO · платформа і технології','Технічна стратегія та архітектура платформи, розробка MVP і повної версії, інтеграції, захист даних']];
+$('#ppl').innerHTML=PPL.map((p,i)=>`<div class="glass pp rv" tabindex="0" data-p="${i}" style="--d:${i+2}"><div class="av">${p[0]}</div><div><b>${p[1]}</b> <span class="mut sm">${p[2]}</span><small>${p[3]}</small></div></div>`).join('');
+$$('.pp').forEach(p=>{const f=on=>$$('.onode[data-p]').forEach(o=>o.classList.toggle('hl',on&&o.dataset.p==p.dataset.p));p.onmouseenter=()=>f(1);p.onmouseleave=()=>f(0);p.onfocus=()=>f(1);p.onblur=()=>f(0)});
+
+/* gantt: months Oct 2026 (0) .. Dec 2027 (14) */
+const MON=['жов','лис','гру','січ','лют','бер','кві','тра','чер','лип','сер','вер','жов','лис','гру'];
+const G=[['A','Отримання гранту',0,2,1,'—'],['B','Обладнання й договори',2,1,1,'A'],['C','Сайт і брендинг',2,2,0,'A'],['D','MVP платформи',3,4,1,'B'],['E','Маркетингові кампанії',4,3,0,'C'],['F','Тестування з клієнтами',7,2,1,'D, E'],['G','Масштабування, тест Польщі',9,2,1,'F'],['H','Підсумки року',14,1,0,'G']];
+$('#gantt').innerHTML=`<div style="min-width:620px;position:relative"><div class="gh"><span></span>${MON.map((m,i)=>`<span>${m}${i==0?'<br>2026':i==3?'<br>2027':''}</span>`).join('')}</div>`+G.map((g,i)=>`<div class="gr"><div class="nm"><b>${g[0]}</b>${g[1]}</div><div class="gb${g[4]?' cr':''}" title="${g[1]}: ${g[3]} міс., після ${g[5]}" style="grid-column:${g[2]+2}/span ${g[3]};transition-delay:${i*160+200}ms"></div></div>`).join('')+`<div class="now" id="nowL"></div></div>`;
+function nowLine(){const row=$('#gantt .gh');if(!row)return;const sp=row.children;const a=sp[3];$('#nowL').style.left=(a.offsetLeft+a.offsetWidth/2)+'px'}
+function drawNet(){const el=$('#net'),W=el.clientWidth,H=el.clientHeight;if(!W)return;const P={A:[.07,.5],B:[.27,.28],C:[.27,.72],D:[.47,.28],E:[.47,.72],F:[.67,.5],G:[.83,.5],H:[.95,.5]};const E=[['A','B',1],['A','C',0],['B','D',1],['C','E',0],['D','F',1],['E','F',0],['F','G',1],['G','H',0]];const xy=k=>[P[k][0]*W,P[k][1]*H];let h='<defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="rgba(236,237,242,.5)"/></marker></defs>';
+ E.forEach(([a,b,c])=>{const[x1,y1]=xy(a),[x2,y2]=xy(b),d=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/d,uy=(y2-y1)/d;h+=`<line class="draw" x1="${x1+ux*24}" y1="${y1+uy*24}" x2="${x2-ux*26}" y2="${y2-uy*26}" stroke="${c?C.red:'rgba(236,237,242,.4)'}" stroke-width="${c?3:2}" marker-end="url(#ah)"/>`});
+ G.forEach(g=>{const[x,y]=xy(g[0]);h+=`<circle class="pop" style="transform-origin:${x}px ${y}px" cx="${x}" cy="${y}" r="22" fill="${g[4]?'rgba(240,106,95,.3)':'rgba(255,255,255,.08)'}" stroke="${g[4]?C.red:'rgba(255,255,255,.3)'}"/><text x="${x}" y="${y+5}" text-anchor="middle" style="fill:#ecedf2;font-weight:650;font-size:15px">${g[0]}</text><text x="${x}" y="${y+40}" text-anchor="middle" style="font-size:12px">${g[3]} міс.</text>`});svg(el,W,H,h)}
+$('#gSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#gSeg button').forEach(x=>x.classList.toggle('act',x==b));const n=b.dataset.v=='1';$('#gantt').hidden=n;$('#netW').hidden=!n;if(n)drawNet()};
+
+/* slide activation */
+const ACT={coo:on=>coo(on),gtm:on=>{fun(on);if(on)drawBud()},rev:on=>on&&drawRev(),fin:on=>on&&drawFin(),eff:on=>on&&rateUpd(true),risk:on=>{if(on){mx();sc(1)}else sc(0)},inv:on=>on&&drawInv(),gantt:on=>{if(on){nowLine();if(!$('#netW').hidden)drawNet()}},plat:on=>{clearInterval(pt);if(on){plat();pt=setInterval(plat,2200)}}};
+let cur=-1;
+const stage=$('#stage');
+function fit(){const k=Math.min(innerWidth/1600,innerHeight/900);stage.style.setProperty('--k',k);window.K=k}
+fit();addEventListener('resize',fit);
+S.forEach((s,i)=>{if(i>0&&i<N-1)s.insertAdjacentHTML('beforeend',`<div class="foot"><img src="${$('.bar img').src}" alt=""><span>ІНДЗ «Управління проєктами» · ЕКММ-11с</span><span class="num">${i+1} / ${N}</span></div>`)});
+function setCur(i){if(i==cur)return;if(cur>=0){S[cur].classList.remove('on');const k=S[cur].dataset.k;if(k&&ACT[k])ACT[k](false)}cur=i;const s=S[i];void s.offsetWidth;s.classList.add('on');const k=s.dataset.k;if(k&&ACT[k])setTimeout(()=>ACT[k](true),30);counts(s);
+ $('#pg').style.width=((i+1)/N*100)+'%';$('#cn').textContent=`${i+1} / ${N}`;try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+const go=i=>setCur(Math.max(0,Math.min(N-1,i)));
+$('#bp').onclick=()=>go(cur-1);$('#bn').onclick=()=>go(cur+1);
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}else if(e.key=='Home')go(0);else if(e.key=='End')go(N-1);else if(e.key=='f'||e.key=='F'||e.key=='а'||e.key=='А')fs()});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(cur+(d<0?1:-1));tx=null});
+let ht;const bar=$('.bar');addEventListener('mousemove',()=>{bar.classList.add('v');clearTimeout(ht);ht=setTimeout(()=>{if(!bar.matches(':hover'))bar.classList.remove('v')},2500)});
+
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
+$('#bf').onclick=fs;
+const h0=+(location.hash.match(/^#s(\d+)$/)||[])[1];
+setCur(h0>0&&h0<=N?h0-1:0);
+}
+</script>
+</body>
+</html>
